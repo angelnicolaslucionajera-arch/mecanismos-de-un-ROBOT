@@ -1,0 +1,576 @@
+import { Slide, PartInfo } from "./types";
+
+export const PARTS: PartInfo[] = [
+  {
+    index: 0,
+    title: "Parte 1: Mecanismo Interno",
+    subtitle: "Estructura y Máquinas Automatizadas",
+    description: "La estructura física que da soporte y permite el movimiento de los robots.",
+    colorTheme: "indigo",
+  },
+  {
+    index: 1,
+    title: "Parte 2: Músculos del Robot",
+    subtitle: "Sistemas de Actuación",
+    description: "Dispositivos que transforman energía en fuerza y movimientos físicos.",
+    colorTheme: "amber",
+  },
+  {
+    index: 2,
+    title: "Parte 3: Sentidos del Robot",
+    subtitle: "Sistemas de Percepción",
+    description: "Sensores exteroceptivos e interoceptivos para captar el entorno y el equilibrio.",
+    colorTheme: "rose",
+  },
+  {
+    index: 3,
+    title: "Parte 4: Cerebro del Robot",
+    subtitle: "Sistemas de Control",
+    description: "Arduino, Raspberry Pi, bucles de control y la llegada de la Inteligencia Artificial.",
+    colorTheme: "violet",
+  },
+  {
+    index: 4,
+    title: "Parte 5: Tipos de Robots",
+    subtitle: "Historia, Usos y Clasificaciones",
+    description: "De los mitos antiguos a los robots sociales, industriales, de servicio, educativos y de entretenimiento.",
+    colorTheme: "emerald",
+  },
+];
+
+export const SLIDES: Slide[] = [
+  // --- SECCIÓN: INTRODUCCIONES GENERALES (2 SLIDES) ---
+  {
+    id: "intro-1",
+    partIndex: -1,
+    slideIndex: 0,
+    title: "BIENVENIDA AL IMPERIO ROBÓTICO",
+    subtitle: "El Despertar de las Máquinas y el Flujo Histórico",
+    isIntro: true,
+    content: [
+      "La robótica es un campo de estudio científico y tecnológico fascinante que une la mecánica masiva, los componentes microscópicos de la electrónica y la abstracción lógica del desarrollo de software.",
+      "Tiene el firme propósito de crear asistentes mecánicos inteligentes capaces de resolver problemas complejos, agilizar pesados flujos fabriles y asistir quirúrgicamente a seres humanos con total seguridad.",
+      "A lo largo de este manual interactivo, explorarás minuciosamente los cimientos de la automatización para transformarte en un ingeniero capaz de ensamblar e integrar robots eficientemente."
+    ],
+    technicalNotes: [
+      "Hito Histórico: La disciplina ha transitado desde antiguos autómatas de agua y vapor hasta brazos coordinados y redes neuronales embebidas.",
+      "Meta Fundamental: Facilitar la vida humana y delegar actividades de alto riesgo en ambientes hostiles o insalubres."
+    ],
+    schematicType: "intro_evolution"
+  },
+  {
+    id: "intro-2",
+    partIndex: -1,
+    slideIndex: 1,
+    title: "SISTEMAS ROBÓTICOS INTEGRADOS",
+    subtitle: "La Sinergia de los 5 Sistemas Clave",
+    isIntro: true,
+    content: [
+      "Para que un robot logre caminar, soldar un automóvil o esquivar a un transeúnte, necesita la coexistencia coordinada de cinco subsistemas fundamentales interactuando constantemente:",
+      "1. El Mecanismo Interno (Chasis, eslabones rígidos y articulaciones de giro).\n2. Los Actuadores (Motores eléctricos, neumáticos e hidráulicos).\n3. Los Sensores (Captadores del equilibrio, visión e imanes).\n4. El Sistema de Control (Placas de computación inteligente PID y controladores).\n5. Las Clasificaciones de Campo (La tipología de servicio, industrial, académica o social).",
+      "Cada pieza depende estrechamente de la otra: los actuadores no giran sin comandos del software, y el cerebro del robot calcularía a ciegas sin el feedback de sus sensores."
+    ],
+    technicalNotes: [
+      "Lazo Cerrado de Operación: Sensor (Percepción) → CPU (Decisión) → Actuador (Acción) → Entorno Físico (Efecto).",
+      "La meta del diseño estructural es lograr la máxima precisión repetitiva reduciendo la masa inerte global de las piezas."
+    ],
+    schematicType: "intro_ecosystem"
+  },
+
+  // --- PARTE 1: MECANISMO INTERNO (4 SLIDES) ---
+  {
+    id: "p1-s1",
+    partIndex: 0,
+    slideIndex: 0,
+    title: "Eslabones: Los Huesos del Robot",
+    subtitle: "Chasis Rígido, Carga Útil y Resistencia Mecánica",
+    isIntro: false,
+    content: [
+      "Los eslabones son los esqueleto del robot. Sostienen todos los circuitos electrónicos, reducen las vibraciones mecánicas y determinan la rigidez que previene flexiones inesperadas.",
+      "La selección del material es un factor de diseño primordial: si el eslabón es muy pesado, se necesitarán motores inmensos y costosos para mover el propio cuerpo del robot, mermando su autonomía energética.",
+      "Por el contrario, si es demasiado débil, las garras del robot vibrarán continuamente, impidiendo tareas de soldadura o ensamblado quirúrgico milimétrico."
+    ],
+    technicalNotes: [
+      "Materiales Avanzados: Aleaciones de Aluminio (buena masa y costo), Fibra de Carbono (máxima rigidez y peso microscópico) y Plásticos modulares (ABS/Nylon de bajo costo educativo).",
+      "Factores Clave: Momento de inercia rotacional, fatiga estructural y conductividad térmica de disipación."
+    ],
+    conceptPairing: {
+      humanAnalog: "El húmero y el fémur otorgan rigidez y resisten tensiones del movimiento muscular.",
+      robotFeature: "Los eslabones tubulares de fibra de carbono soportan el chasis del brazo articulado."
+    },
+    schematicType: "mech_eslabones"
+  },
+  {
+    id: "p1-s2",
+    partIndex: 0,
+    slideIndex: 1,
+    title: "Articulaciones Rotacionales: Giros e Inclinación",
+    subtitle: "Movimiento Angular y Cálculo del Radio en Grados",
+    isIntro: false,
+    content: [
+      "Las articulaciones rotacionales permiten que los eslabones giren sobre un eje pivotante, produciendo desplazamientos arqueados o trayectorias semicirculares.",
+      "Son las uniones móviles más habituales en la robótica actual. Para controlar la precisión angular se necesita acoplar de forma directa codificadores (encoders) que cuentan las micras de rotación.",
+      "Se requiere una ingeniería muy precisa con rodamientos sellados de bolas para disipar el torque de fricción sin comprometer la transmisión mecánica de potencia de los motores."
+    ],
+    technicalNotes: [
+      "Trigonometría Básica: La posición espacial final cambia proporcionalmente al seno y coseno del ángulo de giro (Coordenadas de junta).",
+      "Aplicación: Codos mecánicos, rotación de cámaras, gimbals de drones y hombros humonoides."
+    ],
+    conceptPairing: {
+      humanAnalog: "Las articulaciones giratorias tipo bisagra de los codos y las rodillas biológicas.",
+      robotFeature: "Articulación rotativa equipada con encoders y acoplada a un servomotor preciso."
+    },
+    schematicType: "mech_rotacionales"
+  },
+  {
+    id: "p1-s3",
+    partIndex: 0,
+    slideIndex: 2,
+    title: "Articulaciones Lineales y Desplazamiento Directo",
+    subtitle: "Guías Prismáticas y Husillos de Alta Precisión",
+    isIntro: false,
+    content: [
+      "Las articulaciones lineales o prismáticas restringen el movimiento mecánico para que suceda exclusivamente a lo largo de una línea recta continua.",
+      "Son ideales cuando se necesita un control geométrico plano o cartesiano absoluto de máxima repetibilidad, como en cabezales de impresión 3D, máquinas CNC de corte industrial o grúas de estanterías automatizadas.",
+      "La transmisión rectilínea suele usar acoples metálicos rígidos de husillo roscado para convertir la rotación de un motor eléctrico en tracción lineal exenta de holguras (backlash)."
+    ],
+    technicalNotes: [
+      "Conversión Rotativa-Lineal: Lograda mediante Cremallera y Piñón o Husillo de Bolas Recirculantes de bajísima fricción.",
+      "Sistemas de Guía: Rieles de acero endurecido combinados con patines de bolas para resistir cargas de flexión lateral."
+    ],
+    conceptPairing: {
+      humanAnalog: "El cuerpo humano no posee articulaciones prismáticas nativas; genera trayectorias rectas coordinando múltiples giros rotativos.",
+      robotFeature: "Patín de bolas recirculantes deslizándose sobre guías rígidas de acero en una impresora 3D industrial."
+    },
+    schematicType: "mech_lineales"
+  },
+  {
+    id: "p1-s4",
+    partIndex: 0,
+    slideIndex: 3,
+    title: "Grados de Libertad y Espacio de Trabajo",
+    subtitle: "La Cinemática del Robot y la Trampa de las Singularidades",
+    isIntro: false,
+    content: [
+      "Cada articulación (sea lineal o rotativa) que agregas a un robot aporta un 'Grado de Libertad' (DoF) extra. Un robot con 6 DoF puede colocar su herramienta en cualquier punto (X, Y, Z) con cualquier inclinación tridimensional.",
+      "Sin embargo, el control matemático de estos brazos es complejo: se utiliza la CINEMÁTICA INVERSA para resolver las ecuaciones algebraicas que revelan qué ángulo debe adoptar cada motor para alcanzar el objeto.",
+      "Un riesgo temido en el diseño son las singularidades mecánicas: alineaciones de ejes donde el robot pierde un grado de libertad, requiriendo velocidades infinitas de los motores para salir de esa posición física."
+    ],
+    technicalNotes: [
+      "Matriz de Jacobi: Herramienta matemática que relaciona los movimientos del brazo con la velocidad del cabezal e identifica zonas de singularidad.",
+      "Espacio de Trabajo: Envoltura tridimensional que limita físicamente el rango de alcance total del robot."
+    ],
+    conceptPairing: {
+      humanAnalog: "El brazo de un profesional (desde el hombro hasta los giros de la muñeca) posee exactamente 7 grados de libertad.",
+      robotFeature: "Brazos robóticos articulados de 6 a 7 ejes que replican con precisión simétrica la flexibilidad mecánica humana."
+    },
+    schematicType: "mech_singularidad"
+  },
+
+  // --- PARTE 2: MÚSCULOS / ACTUADORES (4 SLIDES) ---
+  {
+    id: "p2-s1",
+    partIndex: 1,
+    slideIndex: 0,
+    title: "Motores de Corriente Continua (DC)",
+    subtitle: "Velocidad de Giro Ilimitada y Corriente de Empuje",
+    isIntro: false,
+    content: [
+      "Los motores de corriente continua (DC) son los convertidores de energía eléctrica a mecánica más sencillos y veloces. Funcionan gracias a la fuerza de repulsión electromagnética de imanes internos sobre bobinas de cobre.",
+      "Puntos Fuertes: Ofrecen tracción, velocidad rotatoria masiva, bajo costo de manufactura y una forma cilíndrica compacta.",
+      "Puntos Débiles: No saben en qué ángulo exacto se detuvieron (giro ciego) y poseen poco torque físico inmediato de arranque. Requieren cajas reductoras de engranajes metálicos para sacrificar velocidad y ganar fuerza útil."
+    ],
+    technicalNotes: [
+      "Control de Velocidad: Modulación por Ancho de Pulsos (PWM) para modular el voltaje promedio inyectado.",
+      "Puente H: Arreglo de 4 transistores (MOSFETs) que permite invertir el flujo de corriente para cambiar la dirección de giro instantáneamente."
+    ],
+    conceptPairing: {
+      humanAnalog: "Movimientos continuos rotativos libres que no poseen límites angulares (no viables en la anatomía biológica de ligamentos).",
+      robotFeature: "Motores DC de imán permanente acoplados con engranajes para girar las ruedas motrices del chasis."
+    },
+    schematicType: "act_motor_dc"
+  },
+  {
+    id: "p2-s2",
+    partIndex: 1,
+    slideIndex: 1,
+    title: "Servomotores: Ángulos Precisos y Sostenidos",
+    subtitle: "Músculos Articulados con Bucle Cerrado y Potenciómetro",
+    isIntro: false,
+    content: [
+      "Un servomotor no es un motor simple; es una unidad integrada en lazo cerrado que contiene un motor DC de alta eficiencia, una robusta reducción de engranajes y un sensor de posición interna (potenciómetro o encoder) conectado a una placa controladora.",
+      "Operación Inteligente: Tú le envías un pulso con el ángulo deseado (ej. 'inclínate a 115°') y el servomotor se mueve velozmente y resiste cualquier carga externa para quedarse clavado en esa posición exacta.",
+      "Son perfectos para articulaciones donde el error angular puede arruinar la trayectoria de navegación del brazo o del robot bípedo."
+    ],
+    technicalNotes: [
+      "Señal de Control: Usualmente utiliza señales PWM con un período estándar de 20ms, donde el ancho del pulso (1ms a 2ms) define el ángulo objetivo.",
+      "Limitación: Generalmente giran en un rango restringido de 180° debido a topes de construcción de engranajes."
+    ],
+    conceptPairing: {
+      humanAnalog: "Mantener el codo rígido en un ángulo fijo cargando de forma estable una caja pesada.",
+      robotFeature: "Servomotores de alto torque posicionando con precisión micrométrica las garras de sujeción."
+    },
+    schematicType: "act_servo"
+  },
+  {
+    id: "p2-s3",
+    partIndex: 1,
+    slideIndex: 2,
+    title: "Neumática e Hidráulica: Los Fluidos de Fuerza",
+    subtitle: "Aceite y Aire a Presión para Levantar Toneladas de Peso",
+    isIntro: false,
+    content: [
+      "Cuando los imanes de los motores eléctricos alcanzan su límite magnético y se saturan, los robots recurren a los actuadores mecánicos de fluidos encapsulados en camisas de acero pulidas.",
+      "• Neumática (Aire Comprimido): Su fluido es compresible. Permite pistones veloces, amortiguación contra choques y un diseño limpio y esterilizado, aunque es incapaz de controlar de posicionar de forma estricta a mitad del viaje.",
+      "• Hidráulica (Aceite Mineral): El fluido es incompresible bajo presiones extremas de trabajo. Esto permite una fuerza de sujeción brutal estable de toneladas de peso, control de velocidad milimétrica y una durabilidad soberbia, a costa de bombas costosas y mangueras con riesgo de fugas."
+    ],
+    technicalNotes: [
+      "Cálculo de Fuerza: La fuerza total ejercida por un pistón equivale a la presión multiplicada por el área efectiva del émbolo ($F = P \times A$).",
+      "Aplicaciones de Rango: Frenos aeronáuticos, retroexcavadoras masivas y brazos KUKA en fundiciones."
+    ],
+    conceptPairing: {
+      humanAnalog: "La fuerza bruta de contracción de un levantador olímpico para empujar toneladas.",
+      robotFeature: "Pistón hidráulico para sujetar y aplastar chatarra con el torque de fuerza máxima."
+    },
+    schematicType: "act_fluidos"
+  },
+  {
+    id: "p2-s4",
+    partIndex: 1,
+    slideIndex: 3,
+    title: "Criterios de Selección Cinemática",
+    subtitle: "Velocidad, Fuerza, Costo y Masa del Actuador",
+    isIntro: false,
+    content: [
+      "Para culminar la sección de músculos, un ingeniero robótico debe sopesar y clasificar qué actuador colocar en cada articulación móvil, siguiendo principios prácticos bien establecidos:",
+      "1. Si el robot es móvil y liviano, prefiere la ligereza y autonomía de los motores DC en las llantas.",
+      "2. Si el robot debe soldar, dibujar o calibrar, prefiere la exactitud controlada por sensores de un servomotor.",
+      "3. Si el robot sujeta vigas, prefiere pistones hidráulicos alimentados por bombas de presión externa.",
+      "Un robot moderno y sofisticado suele hibridar estas tres tecnologías para combinar su agilidad rotativa y su rendimiento de fuerza."
+    ],
+    technicalNotes: [
+      "Densidad de Potencia: Relación que mide cuánta fuerza produce el actuador comparado con su propio peso físico.",
+      "Eficiencia del Cobre: Motores brushless (sin escobillas) superan el 90% de eficiencia frente a motores DC comunes."
+    ],
+    conceptPairing: {
+      humanAnalog: "El cuerpo combina fibras rápidas y elásticas en los dedos del pianista con músculos de alta masa en la espalda.",
+      robotFeature: "El rover acopla motores brushless veloces en su chasis y microsistemas de servomotores en sus pinzas."
+    },
+    schematicType: "act_comparativa"
+  },
+
+  // --- PARTE 3: SENTIDOS / SENSORES (4 SLIDES) ---
+  {
+    id: "p3-s1",
+    partIndex: 2,
+    slideIndex: 0,
+    title: "La Vista del Robot: Cámaras e Infrarrojos",
+    subtitle: "Rayo Reflejado del Fotodiodo y Visión por Computadora",
+    isIntro: false,
+    content: [
+      "El robot interactúa con el entorno dinámico traduciendo variables mecánicas a impulsos y voltajes descifrables por el microprocesador.",
+      "• Infrarrojos (IR): Un emisor LED dispara luz invisible de corta distancia. Si rebota contra un objeto cercano, el fotodiodo receptor capta el haz, bajando el voltaje para alertar del obstáculo. Son ideales para robots sencillos evita-obstáculos en suelos limpios.",
+      "• Cámaras Digitales con IA: Capturan matrices de píxeles analizadas en milisegundos mediante inteligencia artificial para identificar rostros, señales de tráfico o frutas maduras en tiempo real."
+    ],
+    technicalNotes: [
+      "Limitación del Haz IR: Las superficies negras absorben la radiación infrarroja, arrojando falsos negativos de colisión.",
+      "Visión Estéreo: Dos cámaras sincronizadas permiten calcular mapas de profundidad emulando el sentido ocular humano."
+    ],
+    conceptPairing: {
+      humanAnalog: "Los fotorreceptores celulares de las retinas de los ojos procesan la luz y el espectro cromático visible.",
+      robotFeature: "Cámaras digitales USB de alto refresco y transmisores de haz infrarrojo reflexivos en el parachoques."
+    },
+    schematicType: "sens_vista"
+  },
+  {
+    id: "p3-s2",
+    partIndex: 2,
+    slideIndex: 1,
+    title: "Ultrasonidos y Medición Inercial (IMU)",
+    subtitle: "Cálculo de Tiempo de Vuelo Insonoro y Equilibrio Escalar",
+    isIntro: false,
+    content: [
+      "• Ultrasonido (Ecolocalización): El sensor emite un chasquido ultrasónico inaudible de alta frecuencia (aprox 40kHz) coordinado por un pin de activación (Trigger). La onda vuela en el aire, choca, rebota y regresa a un micrófono (Echo). Aplicando la velocidad del sonido, se calcula el distanciamiento geométrico al obstáculo.",
+      "• Unidades Inerciales (IMU): El robot mantiene su propio equilibrio mediante chips integrados semiconductoros que sienten la fuerza de gravedad constante (acelerómetro) y el cambio de orientación angular del cuerpo (giroscopio)."
+    ],
+    technicalNotes: [
+      "Fórmula Clave: $Distancia = \frac{Tiempo \times Velocidad_{sonido}}{2}$ ($D = \frac{t \times 343 m/s}{2}$ ).",
+      "Sensor de Orientación: El giroscopio previene que los robots bípedos o de dos llantas (ej. Segway) vuelquen ante de rampas o pendientes."
+    ],
+    conceptPairing: {
+      humanAnalog: "El aparato vestibular del oído interno balancea el cuerpo, y el oído detecta el eco de la profundidad de una cueva.",
+      robotFeature: "Módulo Ultrasónico HC-SR04 y giroscopio inercial MPU6050 integrados de forma directa en el chasis."
+    },
+    schematicType: "sens_acustico_imu"
+  },
+  {
+    id: "p3-s3",
+    partIndex: 2,
+    slideIndex: 2,
+    title: "Sensores Fuera del Rango Humano",
+    subtitle: "GPS, Detectores Químicos y Tubos Geiger Especiales",
+    isIntro: false,
+    content: [
+      "La mayor ventaja de las máquinas sobre los exploradores orgánicos es su versatilidad para albergar sensores exóticos que escudriñan variables invisibles para las personas:",
+      "• Navegación GPS/GNSS: Recibe micro-frecuencias satelitales rusas o americanas para triangular la geolocalización global con precisión exacta de centímetros.",
+      "• Sensores de Gases MQ: Albergas filamentos internos de calentamiento para catalizar químicos y medir la concentración de monóxido de carbono, metano o humos.",
+      "• Tubos de Radiación Geiger: Sienten el bombardeo radioactivo ionizante para trazar mapas seguros en catástrofes nucleares."
+    ],
+    technicalNotes: [
+      "Triangulación Satelital: Requiere comunicación pasiva sin demoras con un mínimo absoluto de 4 satélites activos en órbita libre.",
+      "Material Catalítico: Los sensores de gas usan dióxido de estaño semiconductor en sus filamentos calefactores."
+    ],
+    conceptPairing: {
+      humanAnalog: "Carecemos de sentidos para leer señales satelitales, radiaciones atómicas o detectar gases inodoros mortales.",
+      robotFeature: "Módulos de posicionamiento GNSS compactos y sensores nucleares Geiger acoplados al chasis."
+    },
+    schematicType: "sens_especiales"
+  },
+  {
+    id: "p3-s4",
+    partIndex: 2,
+    slideIndex: 3,
+    title: "El Feedback en Tiempo Real",
+    subtitle: "Bucle Cerrado: De la Lectura del Entorno a la Reacción Mecánica",
+    isIntro: false,
+    content: [
+      "Para que las lecturas de los sensores tengan verdadero impacto físico, el robot trabaja de manera de lazo cerrado mediante bucles de realimentación continuos:",
+      "1. Escuchar el Sabor: El sensor captura la variable ambiental constante (por ejemplo: la rueda patina).",
+      "2. Digerir el Menú: El chip del procesador mide la desviación con la meta programada.",
+      "3. Corregir el Rumbo: El software altera la corriente del motor para devolver la tracción firme.",
+      "Sin esta realimentación redundante y veloz, cualquier deslizamiento en el asfalto desviaría para siempre el guiado del robot móvil."
+    ],
+    technicalNotes: [
+      "Frecuencia de Muestreo: Medida en Hercios (Hz); un robot de alta velocidad puede leer sus sensores más de 1000 veces por segundo (1kHz).",
+      "Error Residual: Brecha algebraica de diferencia entre la posición idónea deseada y la posición factual medida."
+    ],
+    conceptPairing: {
+      humanAnalog: "Ajustar instantáneamente el peso de los pies al resbalar sobre hielo húmedo para no caerse de espaldas.",
+      robotFeature: "Procesador recalculando el torque de la rueda para evitar deslizamientos laterales en rampas pulidas."
+    },
+    schematicType: "sens_bucle_cerrado"
+  },
+
+  // --- PARTE 4: SISTEMAS DE CONTROL (4 SLIDES) ---
+  {
+    id: "p4-s1",
+    partIndex: 3,
+    slideIndex: 0,
+    title: "Arduino vs Raspberry Pi: El Cerebro Correcto",
+    subtitle: "Microcontroladores Deterministas vs Microprocesadores Multinúcleo",
+    isIntro: false,
+    content: [
+      "El cerebro de un robot se subdivide en dos tipos de hardware computacional según la exigencia temporal del código y el volumen de datos:",
+      "• Arduino (Microcontrolador): Es una placa simplificada. No ejecuta sistema operativo (sin Windows ni Linux). Corre un único programa grabado en bucle directo de inicio a fin. No sufre de cuelgues ni lagunas de procesamiento, siendo fabuloso para leer sensores y actuar motores en lazos enérgicos estables.",
+      "• Raspberry Pi (Microprocesador): Computadora integrada con un chip potente que maneja un sistema operativo Linux multiusuario. Soporta redes complejas, memorias inmensas de almacenamiento y procesos pesados como análisis óptico de video, pero posee mayor retardo de reacción inmediato."
+    ],
+    technicalNotes: [
+      "Consumo de Potencia: Arduino opera con micro-amperios y arranca instantáneamente enfrente de voltajes inestables; Raspberry Pi gasta vatios térmicos y se daña si el voltaje se extingue abruptamente.",
+      "Pines GPIO: Arduino posee pines analógicos ADC puros para sensores básicos; Raspberry Pi requiere conversores extra."
+    ],
+    conceptPairing: {
+      humanAnalog: "Arduino es el sistema periférico de reflejos rápidos motores; Raspberry Pi es la corteza prefrontal de razonamiento cognitivo y memoria.",
+      robotFeature: "Una placa Arduino manejando los motores del rover bajo las directrices avanzadas enviadas por la Raspberry Pi."
+    },
+    schematicType: "ctrl_hardware"
+  },
+  {
+    id: "p4-s2",
+    partIndex: 3,
+    slideIndex: 1,
+    title: "La Secuencia del Bucle de Control",
+    subtitle: "Un Algoritmo de Flujo Infinito: Percepción, Cómputo y Acción",
+    isIntro: false,
+    content: [
+      "Un programa robótico no es lineal ni tiene un punto final de detención programado. Opera en un ciclo perpetuo llamado Bucle de Control, estructurado rigurosamente en tres pilares lógicos:",
+      "1. Adquisición de Datos: El firmware lee los voltajes eléctricos de los sensores (ej: distancia).",
+      "2. Procesamiento Mental: Se compara ese valor con la programación idónea y se calculan las diferencias lógicas.",
+      "3. Envío de Corriente: Se transmiten comandos lógicos de voltaje a las etapas de potencia de los actuadores.",
+      "Este ciclo se reproduce incansablemente y ante cualquier interrupción o cuelgue de procesamiento la máquina perderá su autoequilibrio estrellándose inmediatamente."
+    ],
+    technicalNotes: [
+      "Función Loop (en C++): Instrucción del firmware que se automatiza por hardware eléctrico para repetirse de forma ilimitada.",
+      "Sistemas de Tiempo Real (RTOS): Sistemas diseñados para garantizar que el bucle de control jamás se atrase por encima de un microsegundo."
+    ],
+    conceptPairing: {
+      humanAnalog: "El proceso visual constante al caminar: miramos el piso, evaluamos obstáculos y alteramos el avance de las rodillas.",
+      robotFeature: "El bucle infinito de sensado ultrasónico que limita el avance de las ruedas a distancia crítica de choques."
+    },
+    schematicType: "ctrl_secuencia"
+  },
+  {
+    id: "p4-s3",
+    partIndex: 3,
+    slideIndex: 2,
+    title: "Algoritmos PID: Estabilización Matemática",
+    subtitle: "Fórmulas Proporcionales, Integrales y Derivativas",
+    isIntro: false,
+    content: [
+      "Para estabilizar de forma elegante y fluida el comportamiento de un robot o motor (por ejemplo: evitar que tiemble o se balancee erráticamente) se utiliza el controlador matemático PID.",
+      "• Proporcional (P): Aplica fuerza en base a qué tan grande es el error actual. Si el error es inmenso, el empuje será masivo.",
+      "• Integral (I): Suma y recuerda los errores acumulados del pasado para vencer fricciones constantes de junta o resistencias de relieve.",
+      "• Derivativo (D): Predice la tendencia del error del futuro, actuando como un amortiguador ágil que suaviza los frenazos para evitar sacudidas mecánicas."
+    ],
+    technicalNotes: [
+      "Sinfonía PID: El ajuste idóneo de los coeficientes de control ($Kp, Ki, Kd$) define la diferencia entre un brazo con movimiento fluido y armónico versus un vaivén oscilatorio inservible.",
+      "Lugar de Aplicación: Sistema de auto-mantenimiento de altura de drones y control de velocidad lineal constante en pendientes."
+    ],
+    conceptPairing: {
+      humanAnalog: "El reajuste de la inclinación del torso que realiza un surfista ante oscilaciones imprevistas de las olas.",
+      robotFeature: "La compensación constante de la aceleración del motor del scooter eléctrico de auto-balance Segway."
+    },
+    schematicType: "ctrl_pid"
+  },
+  {
+    id: "p4-s4",
+    partIndex: 3,
+    slideIndex: 3,
+    title: "Inteligencia Artificial y Redes Convolucionales",
+    subtitle: "Sistemas Capaces de Aprender a Través del Ensayo y Error",
+    isIntro: false,
+    content: [
+      "La robótica tradicional dependía de reglas explícitas grabadas por programadores ('Si A, haz B'). Sin embargo, las reglas fallan ante el caótico lodo o los relieves desafiantes del asfalto.",
+      "La Inteligencia Artificial (IA) y el Aprendizaje por Refuerzo revolucionan este modelo de control:",
+      "• Aprendizaje Autónomo: El propio robot entrena sus redes neuronales mediante penalizaciones y recompensas en un entorno virtual 3D simulado.",
+      "• Reconocimiento Adaptativo: Comprende lo que ve (distingue un peatón de un tacho de basura o una sombra de un bache) adaptando la velocidad de manera empática.",
+      "La máquina deja de ser una programada caja sorda para volverse un ente adaptativo dinámico."
+    ],
+    technicalNotes: [
+      "Unidad NPU: Hardware micro-procesador específico integrado para acelerar los cálculos matemáticos matriciales de la red neuronal directamente en el robot.",
+      "Transfer Learning: Desafío de pasar el conocimiento entrenado en una supercomputadora al pequeño procesador físico del robot manipulador."
+    ],
+    conceptPairing: {
+      humanAnalog: "Un niño descubriendo los relieves de su casa mediante tropiezos sucesivos de su motricidad.",
+      robotFeature: "La pinza robótica del brazo ajustando autónomamente el agarre correcto según la fragilidad de un huevo."
+    },
+    schematicType: "ctrl_ia"
+  },
+
+  // --- PARTE 5: TIPOS DE ROBOTS (4 SLIDES) ---
+  {
+    id: "p5-s1",
+    partIndex: 4,
+    slideIndex: 0,
+    title: "La Palabra Robot y los Autómatas del Pasado",
+    subtitle: "Del Vocablo Checo de Resignación a la Ciencia Ficción Ética",
+    isIntro: false,
+    content: [
+      "El anhelo de infundir vida autónoma a la materia inanimada es tan antiguo como la propia civilización humana.",
+      "• La Cuna Histórica: En la antigua Grecia se describía a TALOS, el coloso de bronce que patrullaba las costas de Creta arrojando rocas masivas a los invasores.",
+      "• El Origen Literal: La palabra 'Robot' fue empleada en 1920 por el célebre autor checoslovaco Karel Čapek en su dramática obra de teatro de ciencia ficción R.U.R.",
+      "Proviene de la raíz eslava 'robota', que significa literalmente 'trabajo forzado' o 'servidumbre'. Hoy en día, la ética busca transformar el término para que evoque colaboración y progreso para las personas."
+    ],
+    technicalNotes: [
+      "Obra R.U.R. (Rossum's Universal Robots): Narra la rebelión de sirvientes mecánicos construidos con biopolímeros sintéticos.",
+      "Las Leyes de Asimov: Directrices abstractas para legislar que las inteligencias artificiales de los robots jamás dañen a un ser racional."
+    ],
+    conceptPairing: {
+      humanAnalog: "El relato del Golem de arcilla cobrando vida protectora en leyendas antiguas.",
+      robotFeature: "Los comités internacionales de robótica estandarizando normas ISO de comportamiento seguro industrial."
+    },
+    schematicType: "types_historia"
+  },
+  {
+    id: "p5-s2",
+    partIndex: 4,
+    slideIndex: 1,
+    title: "Robots Sociales y Robots de Entretenimiento",
+    subtitle: "Empatía de Silicona y Competiciones Combativas de Ingeniería",
+    isIntro: false,
+    content: [
+      "• Robots Sociales: Diseñados específicamente para convivir e interactuar con humanos de manera amigable. Cuentan con un software refinado de interpretación de emociones por cámara y modulación de respuesta acústica. Brindan compañía a pacientes de avanzada edad, asisten en vestíbulos modernos de hoteles y guían a niños en museos.",
+      "• Robots de Entretenimiento: Buscan sorprender o divertir. Incluyen mascotas animatrónicas interactivas autoguiadas, juguetes lógicos que responden a caricias e imponentes robots de lucha deportiva y colisiones, similar a las sagas competitivas juveniles como Medabots."
+    ],
+    technicalNotes: [
+      "Procesamiento Afectivo: Algoritmos matemáticos que asocian comisuras del labio del humano con su estado afectivo para responder amablemente.",
+      "Sensores Sociales: Matriz de micrófonos espaciales integrados de alta ganancia para localizar de dónde procede la voz del dueño."
+    ],
+    conceptPairing: {
+      humanAnalog: "Un recepcionista o conserje cordial saludando a los visitantes en la portería principal.",
+      robotFeature: "Robot social provisto de pantalla con gesticulación facial y comandos de síntesis de voz interactivos."
+    },
+    schematicType: "types_sociales"
+  },
+  {
+    id: "p5-s3",
+    partIndex: 4,
+    slideIndex: 2,
+    title: "Robots Industriales, Cobots y Logística Delivery",
+    subtitle: "El Sustento de las Fábricas y Repartos de Última Milla",
+    isIntro: false,
+    content: [
+      "• Robots Industriales (Brazos Articulados): Son estructuras titánicas y veloces de 6 ejes de rotación que operan en zonas cercadas de fábricas. Su fuerza rotaria y precisión micrométrica incesante es el secreto de la manufactura masiva moderna (chasis, soldaduras de arco y pintura).",
+      "• Cobots (Robots Colaborativos): Diseñados con sensores de torque en cada motor para trabajar codo a codo de forma segura con operarios humanos, desconectándose de inmediato si detectan un choque leve.",
+      "• Logística Delivery: Pequeños carros rovers estancos de última milla que navegan aceras autónomamente con lidares láser 3D."
+    ],
+    technicalNotes: [
+      "Sensores de Torque: Monitorean la corriente en los motores de los cobots para detectar roces con tejidos humanos en microsegundos.",
+      "LIDAR (Laser Imaging Detection): Sensor premium que dispara miles de haces de luz infrarroja por segundo para trazar nubes de puntos 3D."
+    ],
+    conceptPairing: {
+      humanAnalog: "Obreros de fundición sosteniendo sopletes incandescentes y carteros realizando entregas.",
+      robotFeature: "Titánicos brazos KUKA de soldadura y rovers de reparto autónomo impermeables con GPS geolocalizado."
+    },
+    schematicType: "types_industria"
+  },
+  {
+    id: "p5-s4",
+    partIndex: 4,
+    slideIndex: 3,
+    title: "Robots de Educación y Medicina de Precisión",
+    subtitle: "Asistentes Quirúrgicos Quirófano y Kits Modulares de Clases",
+    isIntro: false,
+    content: [
+      "• Robótica Educativa: Plataformas como mBot, Lego Mindstorms (NXT/EV3) o Arduino libre. Su fin es democratizar la programación lógica a niños y estudiantes mediante lenguajes visuales de bloques tipo Scratch. Favorecen la orientación espacial y lógica algorítmica sin temor a roturas mecánicas por choques.",
+      "• Medicina de Quirófano (DaVinci): Brazos quirúrgicos ultraprecisos operados a distancia por médicos mediante telecirugía. Eliminan por completo el temblor de pulso natural del cirujano y ejecutan cortes milimétricos, minimizando hemorragias y agilizando las cicatrizaciones del paciente."
+    ],
+    technicalNotes: [
+      "Código de Bloques: Traduce cajas visuales interactivas sencillas (" + '"Si obstáculo detectado, retroceder"' + ") a lenguaje formal de bajo nivel C/C++.",
+      "Cirugía Háptica: Palancas con motores de vibración fina que envían al cirujano la sensación táctil exacta de cuánta presión ejerce el bisturí piezoeléctrico en el tejido visceral del paciente."
+    ],
+    conceptPairing: {
+      humanAnalog: "Un cirujano senior con pulso quirúrgico admirable y juegos de lego de construcción intelectual interactivos.",
+      robotFeature: "Bisturí de fibra de cuarzo controlado por garras piezoeléctricas y kit mBot estructurado en base de plástico modular."
+    },
+    schematicType: "types_edu_med"
+  },
+
+  // --- SECCIÓN: EVALUACIONES DE FINALES (CONSOLIDADO EN 2 PÁGINAS MÁXIMO) ---
+  {
+    id: "quiz-page-1",
+    partIndex: 5,
+    slideIndex: 0,
+    title: "EXAMEN DE CAMPO: PARTE I",
+    subtitle: "Evaluación de Estructura, Fuerza y Percepción del Robot",
+    isIntro: false,
+    content: [
+      "Has finalizado exitosamente la fase de teoría mecatrónica de precisión. En esta primera página del examen final, pondrás a prueba tus conocimientos sobre los tres primeros subsistemas del robot.",
+      "Consejo del Docente: Analiza con detenimiento el papel de la rigidez de la fibra de carbono, el control angular en servomotores y la relación del tiempo de eco acústico del sensor ultrasónico.",
+      "Debes seleccionar una alternativa para cada una de las 3 preguntas detalladas en este panel."
+    ],
+    technicalNotes: [
+      "Temas Evaluados: Eslabones Estructurables, Servomotores de Lazo Cerrado y Fórmula de Ecolocalización Física.",
+      "Número de Preguntas: 3 (Preguntas 1, 2 y 3 del manual)."
+    ],
+    schematicType: "quiz_multi_1"
+  },
+  {
+    id: "quiz-page-2",
+    partIndex: 5,
+    slideIndex: 1,
+    title: "EXAMEN DE CAMPO: PARTE II Y CERTIFICACIÓN",
+    subtitle: "Evaluación de Cerebro, Algoritmos de Control y Seguridad",
+    isIntro: false,
+    content: [
+      "Esta es la segunda y última página de tu evaluación académica. Resolverás los reactivos correspondientes al firmware de control, bucles de realimentación analógicos PID y la seguridad activa de los robots en fábrica.",
+      "Recompensa de Egresado: Al culminar de responder todas las preguntas y obtener tu calificación, podrás colocar tu nombre en el Diploma de Graduación Interactiva dentro de este mismo panel.",
+      "Completa con precisión científica las preguntas 4 y 5 para emitir tu rango técnico."
+    ],
+    technicalNotes: [
+      "Temas Evaluados: Determinismo contra Multitarea en CPU, Parámetros PID e Integridad de Juntas de Cobots.",
+      "Número de Preguntas: 2 (Preguntas 4 y 5 del manual)."
+    ],
+    schematicType: "quiz_multi_2"
+  }
+];
+

@@ -1,0 +1,23 @@
+export interface Slide {
+  id: string;
+  partIndex: number; // -1 for global intro, 0 to 4 (Part 1 to 5)
+  slideIndex: number; // 0 to 3 (Slide 1 to 4 of each part)
+  title: string;
+  subtitle: string;
+  isIntro: boolean;
+  content: string[]; // List of paragraphs or detailed descriptions
+  technicalNotes?: string[]; // Extra sidebar/callout details
+  schematicType?: string; // Type of custom interactive schematic visualization to render
+  conceptPairing?: {
+    humanAnalog: string;
+    robotFeature: string;
+  };
+}
+
+export interface PartInfo {
+  index: number; // 0 to 4
+  title: string;
+  subtitle: string;
+  description: string;
+  colorTheme: string; // Tailwind color class e.g. "cyan", "yellow", "purple", "emerald", "blue"
+}

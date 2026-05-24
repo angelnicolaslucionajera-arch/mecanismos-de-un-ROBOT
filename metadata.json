@@ -1,0 +1,8 @@
+{
+  "name": "mecanismos de un ROBOT",
+  "description": "HABLAREMOS SOBRE COMO FUNCIONA EL SISTEMA INTERNO DE UN ROBPOT",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

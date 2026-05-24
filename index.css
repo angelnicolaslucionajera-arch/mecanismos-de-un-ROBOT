@@ -1,0 +1,251 @@
+import React, { useState } from "react";
+import { MoveRight, RotateCcw, ShieldAlert, Sliders, ToggleLeft } from "lucide-react";
+
+export default function MecanismosSim() {
+  const [rotAngle1, setRotAngle1] = useState(45); // in degrees
+  const [rotAngle2, setRotAngle2] = useState(-30); // in degrees
+  const [linearExtend, setLinearExtend] = useState(60); // from 20 to 120 pixels
+  const [material, setMaterial] = useState("Aluminio"); // Aluminio, Fibra de Carbono, Plástico
+  const [showAnalogies, setShowAnalogies] = useState(true);
+
+  // Material weight/strength modifiers
+  const getWeightMultiplier = () => {
+    switch (material) {
+      case "Aluminio": return 1.5;
+      case "Fibra de Carbono": return 0.8;
+      case "Plástico": return 1.0;
+      default: return 1.0;
+    }
+  };
+
+  const getForceMultiplier = () => {
+    switch (material) {
+      case "Aluminio": return 2.0;
+      case "Fibra de Carbono": return 3.5;
+      case "Plástico": return 0.8;
+      default: return 1.0;
+    }
+  };
+
+  const weightValue = (12.4 * getWeightMultiplier()).toFixed(1);
+  const resistanceValue = (25.0 * getForceMultiplier()).toFixed(1);
+
+  return (
+    <div className="bg-slate-900 border border-slate-700/80 rounded-xl p-5 shadow-xl text-slate-100 flex flex-col h-full justify-between">
+      <div>
+        <div className="flex items-center justify-between border-b border-slate-800 pb-3 mb-4">
+          <span className="text-xs uppercase tracking-widest text-indigo-400 font-mono font-bold">● Simulación en Tiempo Real</span>
+          <span className="bg-indigo-950 text-indigo-300 text-[10px] px-2 py-0.5 rounded border border-indigo-800 font-mono">
+            3 GDF (Grados de Libertad)
+          </span>
+        </div>
+
+        <h3 className="text-lg font-bold text-white mb-2 flex items-center gap-2">
+          <Sliders className="w-5 h-5 text-indigo-400" />
+          Configurador de Mecanismos de Precisión
+        </h3>
+        
+        <p className="text-xs text-slate-300 mb-4 leading-relaxed">
+          Manipula las articulaciones mecánicas utilizando los disparadores interactivos a continuación. Observa cómo cambia la cinemática del brazo robótico articulado al combinar desplazamientos rotacionales y lineales.
+        </p>
+
+        {/* 2D Canvas Simulator */}
+        <div className="relative bg-slate-950 border border-slate-800 rounded-lg h-56 flex items-center justify-center overflow-hidden mb-4">
+          {/* Background Grid Pattern */}
+          <div className="absolute inset-0 bg-[linear-gradient(to_right,#1e293b_1px,transparent_1px),linear-gradient(to_bottom,#1e293b_1px,transparent_1px)] bg-[size:1.5rem_1.5rem] opacity-30"></div>
+          
+          {/* Virtual Arm Renderer */}
+          <svg className="w-full h-full relative z-10" viewBox="0 0 300 200">
+            {/* Ground Base station */}
+            <rect x="25" y="150" width="50" height="20" rx="3" fill="#312e81" stroke="#4f46e5" strokeWidth="2" />
+            <circle cx="50" cy="150" r="12" fill="#1e1b4b" stroke="#6366f1" strokeWidth="2" />
+            <text x="50" y="185" textAnchor="middle" className="fill-slate-400 text-[9px] font-mono">BASE ROTATORIA</text>
+
+            {/* Link 1 (Rotates with Angle 1) rotated from (50, 150) */}
+            <g transform={`translate(50, 150) rotate(${-rotAngle1})`}>
+              {/* Link bone */}
+              <line x1="0" y1="0" x2="60" y2="0" stroke={material === "Fibra de Carbono" ? "#64748b" : "#cbd5e1"} strokeWidth="10" strokeLinecap="round" />
+              <line x1="0" y1="0" x2="60" y2="0" stroke="#4f46e5" strokeWidth="2" strokeDasharray={material === "Fibra de Carbono" ? "3,3" : "0"} />
+              
+              {/* Joint Rotational 2 */}
+              <circle cx="60" cy="0" r="8" fill="#1e1b4b" stroke="#e0f2fe" strokeWidth="2" />
+              
+              {/* Link 2 (Rotates with Angle 2 from end of Link 1) */}
+              <g transform={`translate(60, 0) rotate(${-rotAngle2})`}>
+                <line x1="0" y1="0" x2="50" y2="0" stroke={material === "Fibra de Carbono" ? "#475569" : "#94a3b8"} strokeWidth="8" strokeLinecap="round" />
+                
+                {/* Linear Carrier block at end of link 2 */}
+                <rect x="42" y="-8" width="16" height="16" rx="2" fill="#4338ca" stroke="#818cf8" strokeWidth="1" />
+                
+                {/* Linear joint extension shaft */}
+                <line x1="50" y1="0" x2={50 + linearExtend / 2.2} y2="0" stroke="#f43f5e" strokeWidth="4" strokeLinecap="square" />
+                
+                {/* End Effector Claw */}
+                <g transform={`translate(${50 + linearExtend / 2.2}, 0)`}>
+                  <circle cx="0" cy="0" r="4" fill="#f43f5e" />
+                  <path d="M 0 -6 Q 6 -6 6 -2 L 10 -2 M 0 6 Q 6 6 6 2 L 10 2" stroke="#e11d48" strokeWidth="1.5" fill="none" />
+                </g>
+              </g>
+            </g>
+
+            {/* Labels on active SVG */}
+            <circle cx="15" cy="20" r="4" fill="#6366f1" />
+            <text x="25" y="23" className="fill-slate-300 text-[10px] font-sans">Eslabones</text>
+
+            <circle cx="85" cy="20" r="4" fill="#e0f2fe" />
+            <text x="95" y="23" className="fill-slate-300 text-[10px] font-sans">Art. Rotacional</text>
+
+            <circle cx="175" cy="20" r="4" fill="#f43f5e" />
+            <text x="185" y="23" className="fill-slate-300 text-[10px] font-sans">Art. Lineal (Extensible)</text>
+          </svg>
+
+          {/* Quick HUD overlay */}
+          <div className="absolute top-2 right-2 bg-slate-900/90 border border-slate-800 text-[10px] p-2 rounded text-slate-300 font-mono leading-tight space-y-1 z-20">
+            <div>Ángulo 1: <span className="text-indigo-400 font-bold">{rotAngle1}°</span></div>
+            <div>Ángulo 2: <span className="text-sky-300 font-bold">{rotAngle2}°</span></div>
+            <div>Extensión: <span className="text-rose-400 font-bold">{linearExtend.toFixed(0)}mm</span></div>
+            <div>Peso: <span className="text-yellow-400">{weightValue} kg</span></div>
+          </div>
+        </div>
+
+        {/* Action Triggers and Buttons */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+          <div className="space-y-3 bg-slate-950/60 p-3 rounded-lg border border-slate-800">
+            <span className="text-xs text-indigo-300 font-bold block border-b border-indigo-950 pb-1">Articulaciones Rotacionales</span>
+            
+            <div className="space-y-1">
+              <label className="text-[11px] text-slate-400 flex justify-between">
+                <span>Eje Base (Hombro):</span>
+                <span className="text-indigo-400 font-mono">{rotAngle1}°</span>
+              </label>
+              <div className="flex items-center gap-2">
+                <input
+                  type="range"
+                  min="0"
+                  max="135"
+                  value={rotAngle1}
+                  onChange={(e) => setRotAngle1(Number(e.target.value))}
+                  className="w-full accent-indigo-500 h-1 bg-slate-800 rounded-lg cursor-pointer"
+                />
+              </div>
+            </div>
+
+            <div className="space-y-1">
+              <label className="text-[11px] text-slate-400 flex justify-between">
+                <span>Eje Secundario (Codo):</span>
+                <span className="text-sky-400 font-mono">{rotAngle2}°</span>
+              </label>
+              <div className="flex items-center gap-2">
+                <input
+                  type="range"
+                  min="-90"
+                  max="0"
+                  value={rotAngle2}
+                  onChange={(e) => setRotAngle2(Number(e.target.value))}
+                  className="w-full accent-sky-400 h-1 bg-slate-800 rounded-lg cursor-pointer"
+                />
+              </div>
+            </div>
+
+            <div className="flex gap-1">
+              <button 
+                onClick={() => { setRotAngle1(90); setRotAngle2(-45); }}
+                className="w-1/2 py-1 bg-indigo-950 hover:bg-indigo-900 border border-indigo-800 rounded text-[10px] text-indigo-200 transition-all font-mono"
+              >
+                90° / -45° (Vertical)
+              </button>
+              <button 
+                onClick={() => { setRotAngle1(0); setRotAngle2(0); }}
+                className="w-1/2 py-1 bg-indigo-950 hover:bg-indigo-900 border border-indigo-800 rounded text-[10px] text-indigo-200 transition-all font-mono"
+              >
+                0° / 0° (Reposo)
+              </button>
+            </div>
+          </div>
+
+          <div className="space-y-3 bg-slate-950/60 p-3 rounded-lg border border-slate-800">
+            <span className="text-xs text-rose-300 font-bold block border-b border-rose-950 pb-1">Articulación Lineal y Materiales</span>
+            
+            <div className="space-y-1">
+              <label className="text-[11px] text-slate-400 flex justify-between">
+                <span>Cremallera de Extensión:</span>
+                <span className="text-rose-400 font-mono">{linearExtend}mm</span>
+              </label>
+              <div className="flex items-center gap-2">
+                <input
+                  type="range"
+                  min="20"
+                  max="120"
+                  value={linearExtend}
+                  onChange={(e) => setLinearExtend(Number(e.target.value))}
+                  className="w-full accent-rose-500 h-1 bg-slate-800 rounded-lg cursor-pointer"
+                />
+              </div>
+            </div>
+
+            <div className="space-y-1">
+              <span className="text-[11px] text-slate-400 block mb-1">Material de los Eslabones:</span>
+              <div className="flex gap-1.5">
+                {["Aluminio", "Fibra de Carbono", "Plástico"].map((mat) => (
+                  <button
+                    key={mat}
+                    onClick={() => setMaterial(mat)}
+                    className={`flex-1 py-1 rounded text-[10px] transition-all border font-mono ${
+                      material === mat
+                        ? "bg-indigo-700 text-white border-indigo-500 font-bold"
+                        : "bg-slate-900 text-slate-300 border-slate-800 hover:bg-slate-800"
+                    }`}
+                  >
+                    {mat.split(" ")[0]}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className="flex justify-between items-center text-[10px] text-slate-400 pt-0.5">
+              <span>Fuerza Máx: <strong className="text-emerald-400 font-mono">{resistanceValue} kN</strong></span>
+              <span>Inercia: <strong className="text-yellow-400 font-mono">{(getWeightMultiplier() * 1.2).toFixed(2)}x</strong></span>
+            </div>
+          </div>
+        </div>
+
+        {/* Human vs Robot Concept Trigger Toggle */}
+        <div className="bg-slate-950/40 border border-slate-800 rounded-lg px-3 py-2.5">
+          <button 
+            onClick={() => setShowAnalogies(!showAnalogies)}
+            className="flex items-center justify-between w-full text-left text-xs font-semibold text-slate-300 hover:text-white"
+          >
+            <span>Anatomía Comparativa Humano vs Robot</span>
+            <span className="bg-indigo-950 border border-indigo-800 px-1.5 py-0.5 rounded text-[10px] text-indigo-300">
+              {showAnalogies ? "Ocultar" : "Mostrar"}
+            </span>
+          </button>
+          
+          {showAnalogies && (
+            <div className="mt-2 text-[11px] grid grid-cols-2 gap-3 text-slate-300 leading-normal border-t border-slate-900 pt-2 animate-fadeIn">
+              <div>
+                <span className="text-amber-400 font-bold">Hueso Humano:</span>
+                <p className="text-slate-400">Tejido biológico de calcio rígido que dota soporte corporal.</p>
+                <span className="text-indigo-400 font-bold mt-1 block">Eslabón Robot:</span>
+                <p className="text-slate-400">Perfiles metálicos o tubos de fibra que soportan la carga inercial.</p>
+              </div>
+              <div>
+                <span className="text-amber-400 font-bold">Codo / Rodilla:</span>
+                <p className="text-slate-400">Articulaciones rotacionales que giran sobre cartílagos fibrosos.</p>
+                <span className="text-indigo-400 font-bold mt-1 block">Eje Rotacional:</span>
+                <p className="text-slate-400">Corona de rodamientos de bolas de acero que gira sobre motores compactos.</p>
+              </div>
+            </div>
+          )}
+        </div>
+      </div>
+
+      <div className="mt-3 text-[10px] text-slate-400 bg-slate-950/60 p-2.5 rounded border border-slate-800/80 flex items-start gap-1.5">
+        <ShieldAlert className="w-4 h-4 text-amber-500 shrink-0" />
+        <span>
+          <strong>Dato de Diseño:</strong> Si seleccionas <strong>Fibra de Carbono</strong>, duplicas la fuerza mecánica útil a solo un {weightValue} kg de peso propio, reduciendo la inercia rotacional del brazo robot.
+        </span>
+      </div>
+    </div>
+  );
+}
